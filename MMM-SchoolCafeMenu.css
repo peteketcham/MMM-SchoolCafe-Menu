@@ -1,0 +1,22 @@
+.MMM-SchoolCafeMenu table {
+  border-spacing: 10px 5px;
+}
+
+.MMM-SchoolCafeMenu .day-date {
+  font-weight: bold;
+  text-align: right;
+  padding-right: 15px;
+  color: #eee;
+  width: 80px;
+}
+
+.MMM-SchoolCafeMenu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.MMM-SchoolCafeMenu li {
+  margin-bottom: 2px;
+  color: #aaa;
+}
