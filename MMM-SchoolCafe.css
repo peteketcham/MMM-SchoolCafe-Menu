@@ -1,0 +1,8 @@
+.schoolcafe { max-width: 420px; text-align: left; }
+.schoolcafe .sc-school + .sc-school { margin-top: 12px; }
+.schoolcafe .sc-school-name { font-weight: 600; margin-bottom: 2px; }
+.schoolcafe .sc-day + .sc-day { margin-top: 6px; }
+.schoolcafe .sc-day-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; }
+.schoolcafe .sc-row { display: flex; gap: 8px; line-height: 1.3; }
+.schoolcafe .sc-cat { flex: 0 0 90px; font-size: 0.85em; }
+.schoolcafe .sc-items { flex: 1; }
