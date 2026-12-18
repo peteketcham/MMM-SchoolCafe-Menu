@@ -5,7 +5,7 @@ Module.register("MMM-SchoolCafe", {
   defaults: {
     // One entry per kid/school. Get schoolId with find-school.js (see README).
     schools: [
-      // { name: "Emma", schoolId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", grade: "05", servingLine: "All Lines" }
+      // { name: "Kid 1", schoolId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", grade: "05", servingLine: "All Lines" }
     ],
     mealType: "Lunch",
     days: 1,                 // how many school days to show
@@ -23,9 +23,12 @@ Module.register("MMM-SchoolCafe", {
     this.results = null;
     this.loaded = false;
     this.fetch();
-    setInterval(() => this.fetch(), this.config.updateInterval);
-    // Re-render at midnight-ish and when day rolls over
-    setInterval(() => this.fetch(), 30 * 60 * 1000);
+    // Never poll SchoolCafe more often than every 15 minutes, whatever the config says
+    setInterval(() => this.fetch(), Math.max(this.config.updateInterval, 15 * 60 * 1000));
+    // Refetch early only when the day being shown changes (e.g. after switchToNextDayAt)
+    setInterval(() => {
+      if (this.servingDates().join() !== this.lastDates) this.fetch();
+    }, 10 * 60 * 1000);
   },
 
   getStyles() {
@@ -46,10 +49,12 @@ Module.register("MMM-SchoolCafe", {
   },
 
   fetch() {
+    const dates = this.servingDates();
+    this.lastDates = dates.join();
     this.sendSocketNotification("SCHOOLCAFE_FETCH", {
       id: this.identifier,
       schools: this.config.schools,
-      dates: this.servingDates(),
+      dates,
       mealType: this.config.mealType,
       hideCategories: this.config.hideCategories
     });
@@ -73,7 +78,7 @@ Module.register("MMM-SchoolCafe", {
   },
 
   prettyCategory(cat) {
-    if (this.config.categoryLabels[cat]) return this.config.categoryLabels[cat];
+    if (Object.hasOwn(this.config.categoryLabels, cat)) return String(this.config.categoryLabels[cat]);
     return cat.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
   },
 
