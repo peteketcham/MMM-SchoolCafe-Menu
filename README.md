@@ -2,8 +2,6 @@
 
 MagicMirror² module that shows school lunch (or breakfast) menus from **SchoolCafé** (PrimeroEdge), the system Minneapolis Public Schools uses. It supports several kids/schools, skips weekends, and after 1 pm it moves on to showing the next school day's menu.
 
-No API key is needed. The module calls the same public calendar endpoints the SchoolCafé website uses. Those endpoints aren't documented and SchoolCafé could change them.
-
 ## Install
 
 ```bash
@@ -60,14 +58,6 @@ node modules/MMM-SchoolCafe/find-school.js <schoolId> 12/18/2026 05
 | `showCategories` | `true` | Show the category column |
 | `maxItemsPerCategory` | `4` | |
 | `updateInterval` | 1 hour | ms |
-
-## Privacy and security notes
-
-- **No credentials.** The module only uses SchoolCafé's anonymous menu endpoints. Don't add cookies, tokens or account details to it.
-- **Keep your `config.js` out of git.** It holds your kids' names, schools and grades. Use placeholders like `"Kid 1"` if you share your config.
-- **What leaves your network:** your mirror's IP address, plus the SchoolId, grade and date, go to `webapis.schoolcafe.com` (and `apis.schoolcafe.com` as a fallback). Nothing else is sent, and nothing goes anywhere else.
-- **Be gentle with the API.** Responses are cached for 30 minutes, and the module won't poll more often than every 15 minutes.
-- **Hardening:** requests to the helper are validated (GUID SchoolIds, capped list sizes), fetches time out after 15 s, oversized responses are rejected, and menu text is rendered with `textContent`, never as HTML.
 
 ## Disclaimer
 
